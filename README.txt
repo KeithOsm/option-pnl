@@ -1,10 +1,10 @@
 OPTION P&L, OFFLINE WEB APP
 
-WHAT IT DOES
-You give it two screenshots of an option. One shows the option title, days left and current price. The other shows the option details, with the Greeks, implied volatility, bid and ask prices and the underlying stock price. It reads the numbers, lets you check them, and then estimates your profit or loss if the stock moves up or down by an amount you choose within a number of days you choose. It also shows the break-even stock price and a grid of profit or loss across stock prices and days.
+WHAT IT DOES:
+A user would require to either upload screenshots that show the option title, days left, current price, the Greeks, implied volatility, bid and ask prices, and the underlying stock price, or manually fill the details on the “Option Details” section. The app reads the numbers, and then estimates your profit or loss if the stock moves up or down by an amount you choose within a number of days you choose. It also shows the break-even stock price and a grid of profit or loss across stock prices and days.
 
-HOW THE PHOTO READING WORKS
-The app uses Tesseract.js, an open source text recognition engine that runs inside the browser. The English language data is included in the app, which is why the first download is around 15 MB.
+HOW THE PHOTO READING WORKS:
+The app uses Tesseract.js, an open source text recognition engine that runs inside the browser.
 
 What happens when you tap Read screenshots:
 1. Each image is shown to the text reader. Very large photos are first shrunk to a longest side of 2800 pixels so the phone does not run out of memory. Normal phone screenshots are not changed.
