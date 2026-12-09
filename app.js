@@ -42,6 +42,16 @@
   // Makes text safe to place inside HTML.
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
+  // ---------- theme (white by default, dark on request) ----------
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    $('theme').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0f1720' : '#ffffff');
+  }
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+
   // ---------- status chip and offline ----------
   // Updates the small label at the top right (for example 'Ready for offline use').
   function setStatus(text, kind) {
@@ -300,6 +310,13 @@
     $('fitnote').textContent = 'Fitted from ' + r.n + ' strikes. At the money IV: ' + plain(r.atm, 1) + '%; slope ' + plain(r.slope, 2) + '; curvature ' + plain(r.curv, 2) + (r.quadratic ? '' : ' (two strikes, so a straight line)') + '. Average fit error: ' + plain(r.rmse, 2) + ' points.';
     recompute();
   });
+
+  $('theme').addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('optpnl-theme', next); } catch (e) { /* storage may be blocked; the choice then lasts until reload */ }
+  });
+  applyTheme(currentTheme());
 
   initOffline();
   recompute();

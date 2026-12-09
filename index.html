@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1720">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Option P&amp;L">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- Apply the saved theme before the page is drawn. White is the default. -->
+<script>try{if(localStorage.getItem("optpnl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -15,28 +17,29 @@
 <!-- Styles. Colors are variables at the top so light and dark modes switch automatically. -->
 <style>
 :root{
-  --bg:#f3f5f8; --card:#ffffff; --text:#14202b; --muted:#5b6b7a; --line:#dde3ea;
-  --accent:#0f6f6a; --accent-text:#ffffff; --input:#f7f9fb;
+  --bg:#ffffff; --card:#f6f8fa; --text:#14202b; --muted:#5b6b7a; --line:#d9e0e7;
+  --accent:#0f6f6a; --accent-text:#ffffff; --input:#ffffff;
   --good:#12803f; --bad:#c23030; --warn-bg:#fff4d6; --warn-text:#6b4a00;
   --good-bg:34,160,90; --bad-bg:214,64,64;
 }
-@media (prefers-color-scheme: dark){
-  :root{
+/* Dark theme: only used when the user taps the Dark mode button. */
+:root[data-theme="dark"]{
     --bg:#0b1118; --card:#151e29; --text:#e8eef4; --muted:#93a3b3; --line:#243241;
     --accent:#3cc3b8; --accent-text:#06201e; --input:#0f1822;
     --good:#4cd37f; --bad:#ff7b7b; --warn-bg:#3a2f0d; --warn-text:#ffd983;
-  }
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 24px) env(safe-area-inset-left)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 8px;max-width:720px;margin:0 auto}
-h1{font-size:22px;margin:0;letter-spacing:-.01em}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 16px 8px;max-width:720px;margin:0 auto}
+h1{font-size:22px;margin:0;letter-spacing:-.01em;white-space:nowrap}
 h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:650}
 main{max-width:720px;margin:0 auto;padding:0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.hright{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+button.chip{font:inherit;font-size:12.5px;background:transparent;cursor:pointer}
 .chip{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .chip.ok{color:var(--good);border-color:var(--good)}
 .chip.warn{color:var(--warn-text);background:var(--warn-bg);border-color:transparent}
@@ -80,7 +83,10 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--input);border-radius:8p
 <!-- Top bar: app title and the offline status label. -->
 <header>
   <h1>Option P&amp;L</h1>
-  <span id="status" class="chip">Starting</span>
+  <div class="hright">
+    <button id="theme" class="chip" type="button">Dark mode</button>
+    <span id="status" class="chip">Starting</span>
+  </div>
 </header>
 <main>
 
