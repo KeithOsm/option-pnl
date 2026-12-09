@@ -9,7 +9,7 @@
  * To publish an update: change any file, then change VERSION below. Phones will then
  * download the new files the next time they are online and delete the old cache.
  */
-var VERSION = 'v9';
+var VERSION = 'v10';
 var CACHE = 'optpnl-' + VERSION;
 // Every file the app needs. If a file is added or renamed, update this list.
 var ASSETS = [

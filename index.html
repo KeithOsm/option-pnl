@@ -92,7 +92,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--input);border-radius:8p
 
 <!-- Step 1: choose and read any number of screenshots (the text is read on this device). -->
 <section class="card">
-  <h2>1 Screenshots</h2>
+  <h2>Step 1: Screenshots</h2>
   <p class="hint">Upload photos showing the following: the price page, and the details page with Bid, Ask and the Greeks. Otherwise, fill the details manually below.</p>
   <input id="files" type="file" accept="image/*" multiple hidden>
   <button class="btn" id="pick" type="button">Choose screenshots</button>
@@ -107,7 +107,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--input);border-radius:8p
 
 <!-- Step 2: the values read from the screenshots, all editable. They can also be typed in by hand. -->
 <section class="card">
-  <h2>2 Option details</h2>
+  <h2>Step 2: Option details</h2>
   <p class="hint">Check these against the screenshots. You can also type everything in by hand.</p>
   <div class="row2">
     <div class="field"><label for="type">Type</label>
@@ -127,7 +127,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--input);border-radius:8p
 
 <!-- Step 3: how far the stock moves, over how many days, and how implied volatility behaves. -->
 <section class="card">
-  <h2>3 Scenario</h2>
+  <h2>Step 3: Scenario</h2>
   <div class="row2">
     <div class="field"><label for="x">Stock moves by</label><input id="x" inputmode="decimal" value="1" autocomplete="off"></div>
     <div class="field"><label>Unit</label>
@@ -165,7 +165,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--input);border-radius:8p
 
 <!-- Step 4: results, filled in by app.js. -->
 <section class="card" id="results">
-  <h2>4 Result</h2>
+  <h2>Step 4: Result</h2>
   <div id="resbody"><p class="hint">Fill in the option details to see the result.</p></div>
 </section>
 
