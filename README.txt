@@ -1,7 +1,7 @@
 OPTION P&L, OFFLINE WEB APP
 
 WHAT IT DOES
-You give it two screenshots of an option. One shows the option title, days left and current price. The other shows the option details, with the Greeks, implied volatility, bid and ask prices and the underlying stock price. It reads the numbers, lets you check them, and then estimates your profit or loss if the stock moves up or down by an amount you choose within a number of days you choose. It also shows the break-even stock price and a grid of profit or loss across stock prices and days. Everything runs on your phone. Nothing is uploaded anywhere, and after the first visit it works with no internet connection.
+You give it two screenshots of an option. One shows the option title, days left and current price. The other shows the option details, with the Greeks, implied volatility, bid and ask prices and the underlying stock price. It reads the numbers, lets you check them, and then estimates your profit or loss if the stock moves up or down by an amount you choose within a number of days you choose. It also shows the break-even stock price and a grid of profit or loss across stock prices and days.
 
 HOW THE PHOTO READING WORKS
 The app uses Tesseract.js, an open source text recognition engine that runs inside the browser. The English language data is included in the app, which is why the first download is around 15 MB.
@@ -83,17 +83,10 @@ Limits to keep in mind:
 - The result is an estimate and not financial advice.
 
 SET UP ON YOUR IPHONE (GitHub Pages, free)
-Step 1: Unzip this folder. On an iPhone, press and hold the zip file in the Files app and choose Uncompress.
-Step 2: Sign in at github.com and create a new public repository named option-pnl.
-Step 3: Click Add file, then Upload files, and choose or drag in every file from the unzipped folder. There are no subfolders, so this works from a phone as well as a computer. Commit the upload.
-Step 4: Open Settings, then Pages. Under Build and deployment choose Deploy from a branch, pick main and the root folder, and save.
-Step 5: After a minute the app is at https://YOUR-USERNAME.github.io/option-pnl/
-Step 6: Open that address in Safari on your iPhone. Wait until the label at the top right says Ready for offline use.
-Step 7: Tap Share, then Add to Home Screen.
-Step 8: Turn on airplane mode and open the app once to confirm it works.
-
-Easier hosting option:
-Drag the unzipped folder onto app.netlify.com/drop and sign in so the site is kept.
+Step 1: visit https://github.com/KeithOsm/option-pnl
+Step 2: Wait until the label at the top right says Ready for offline use.
+Step 3: Tap Share, then Add to Home Screen.
+Step 4: Turn on airplane mode and open the app once to confirm it works.
 
 USING THE APP
 Step 1: Tap Choose screenshots and pick the price page and the details page together, or one after the other. Tap Read screenshots.
