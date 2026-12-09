@@ -1,4 +1,4 @@
-OPTION P&L, OFFLINE WEB APP
+OPTION P&L: OFFLINE WEB APP
 
 WHAT IT DOES:
 A user would require to either upload screenshots that show the option title, days left, current price, the Greeks, implied volatility, bid and ask prices, and the underlying stock price, or manually fill the details on the “Option Details” section. The app reads the numbers, and then estimates your profit or loss if the stock moves up or down by an amount you choose within a number of days you choose. It also shows the break-even stock price and a grid of profit or loss across stock prices and days.
@@ -14,15 +14,13 @@ What happens when you tap Read screenshots:
 5. The merged values fill the form in step 2 of the app. You can edit any field.
 6. The app runs sanity checks and shows a yellow warning box if something looks wrong.
 
-Screenshot 1: the option price page, showing the option title, the days left, the current option price and a chart
-- The title line. From it the ticker, the expiry month and day, the strike, and whether it is a call or a put.
-- The small days-left tag next to the title, such as 9d.
-- The large headline option price. It has four decimals, so it is used as the precise mid price.
-
-Screenshot 2: the option details page, showing the Greeks, implied volatility, bid and ask prices, mid, last price and underlying stock price
+Screenshots needed: showing the option title, the days left, the current option price, the option details page, the Greeks, implied volatility, bid and ask prices, mid, last price and underlying stock price
+- The ticker, the expiry month and day, the strike, and whether it is a call or a put.
+- The days-left tag, such as “9d”.
+- The headline option price. It has four decimals, so it is used as the precise mid price.
 - Bid and ask prices, with their sizes.
-- Mid, last price and the underlying stock price.
-- Implied volatility, delta, gamma, theta and vega.
+- Mid, last price, and the underlying stock price.
+- Implied volatility, delta, gamma, theta, and vega.
 - If the Holdings section is visible, the number of contracts and the average price. The average price becomes your entry price. Otherwise the entry price is set to the ask, which is what buying right now costs.
 
 What it reads but does not use in the math, and why:
@@ -34,22 +32,22 @@ What it reads but does not use in the math, and why:
 
 Known reading problems and how they are handled:
 - Text readers often turn the dollar sign into a 5 or an S, so $0.85 can come out as 50.85. The app tries both readings and keeps the one closest to the mid price.
-- Values that are cut off or hidden, for example behind a button bar at the bottom of the screen, are left blank on purpose instead of guessed. The app then warns you and you can type them in.
+- Values that are cut off or hidden, for example behind a button bar at the bottom of the screen, are left blank on purpose instead of guessed. The app then warns you and you can type them manually.
 - If the title line is missing, the app guesses call or put from the sign of the delta.
 - If the days-left tag is missing, the days are counted from today's date to the expiry date. The year is assumed to be the current year, or next year if the date has clearly passed.
 - The app warns you if the bid is above the ask, if the mid is outside the bid and ask, if the stock price and strike are very far apart, or if the delta on the screenshot does not match what the numbers imply. A delta mismatch usually means one value was misread.
-Always glance at the values in step 2 before trusting the result. The text that was read is available under Show the text that was read in step 1.
+Always check the values in step 2 before trusting the result. The text that was read is available under “Show the text that was read” in step 1.
 
 DOES IT ONLY WORK WITH ONE KIND OF SCREENSHOT?
 It was built and tested only with one layout of option screenshots from a mobile trading app, in light and dark mode on an iPhone. That layout has a price page with the option title and a chart, and a details page showing the bid and ask prices, mid, last price, underlying stock price, implied volatility and the Greeks. It was not tested with screenshots from any other app.
 
 Because the reader looks for words and number patterns and not for screen positions, screenshots from other apps may partly work if they use the same labels in a similar form. Things that often differ between apps and can stop the reader:
 - The title format: the app expects something like ABCD Dec 18 $40 Call, meaning a ticker, a month, a day, a strike with a dollar sign, and Call or Put.
-- The bid and ask format: the app expects a size, an x and a price, such as 19 x $0.85.
+- The bid and ask format: the app expects the format to be “size x price”, such as 19 x $0.85.
 - The labels: the app expects Bid, Mid, Ask, Last, Underlying, Imp. Vol, Delta, Gamma, Theta and Vega.
 - Prices with a different number of decimals, or in another currency format.
 
-If something is not read, nothing breaks. The form simply stays blank for that value and you type it in. The calculator needs only these inputs, and it works with no screenshots at all:
+If something is not read, nothing breaks. The form simply stays blank for that value and you just type it manually. The calculator needs only these inputs, and it works with no screenshots at all:
 - Call or put
 - Strike
 - Days to expiry
@@ -59,7 +57,7 @@ If something is not read, nothing breaks. The form simply stays blank for that v
 - Your entry price per share
 Bid and ask are optional; they are only used for the sell at the bid line.
 
-The app also assumes standard US style equity options with 100 shares per contract. If you want another app supported, the reading rules are in the function parseScreen in core.js, and they can be extended using example screenshots.
+The app also assumes standard US style equity options with 100 shares per contract.
 
 HOW THE ESTIMATE IS CALCULATED
 The model is Black-Scholes with the interest rate and dividends set to zero and time measured in calendar days divided by 365.
@@ -79,17 +77,17 @@ Implied volatility choices:
 
 Limits to keep in mind:
 - Options are priced as if they cannot be exercised early. Deep in the money options, dividends and early assignment can make real prices differ.
-- Gaps, wide spreads and thin trading are not modeled. Quoted prices can move more or less than the model.
-- The result is an estimate and not financial advice.
+- Gaps, wide spreads, and thin trading are not modeled. Quoted prices can move more or less than the model.
+- The result is an estimate for reference and not does not provide financial advice.
 
-SET UP ON YOUR IPHONE (GitHub Pages, free)
+SET UP ON YOUR IPHONE (GitHub Pages)
 Step 1: visit https://keithosm.github.io/option-pnl/
 Step 2: Wait until the label at the top right says Ready for offline use.
 Step 3: Tap Share, then Add to Home Screen.
 Step 4: Turn on airplane mode and open the app once to confirm it works.
 
 USING THE APP
-Step 1: Tap Choose screenshots and pick the price page and the details page together, or one after the other. Tap Read screenshots.
+Step 1: Choose screenshots as appropriate.
 Step 2: Check each value in the Option details section and fix anything that is wrong or blank. Set your entry price and the number of contracts.
 Step 3: In Scenario, enter how far the stock moves, in dollars or percent, and within how many days. Choose a volatility model if you want one.
 Step 4: Read the result cards, the break-even price and the grid.
@@ -97,11 +95,7 @@ Step 4: Read the result cards, the break-even price and the grid.
 OFFLINE AND PRIVACY
 The first time you open the app online, it saves all of its files on the phone, including the text reader. After that no internet connection is needed. Screenshots are processed on the phone and are never sent anywhere. The app does not collect or store your data.
 
-UPDATING
-If you change any file, also change the VERSION value at the top of sw.js so phones fetch the new copy the next time they are online.
-
 FILES
-Everything sits in one folder with no subfolders, so it can be uploaded in a single step.
 - index.html: the page and its styling.
 - app.js: the screen logic and the text reading control.
 - core.js: the screenshot parser and the option math.
