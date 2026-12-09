@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Option P&amp;L">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Option P&amp;L</title>
+<!-- Styles. Colors are variables at the top so light and dark modes switch automatically. -->
+<style>
+:root{
+  --bg:#f3f5f8; --card:#ffffff; --text:#14202b; --muted:#5b6b7a; --line:#dde3ea;
+  --accent:#0f6f6a; --accent-text:#ffffff; --input:#f7f9fb;
+  --good:#12803f; --bad:#c23030; --warn-bg:#fff4d6; --warn-text:#6b4a00;
+  --good-bg:34,160,90; --bad-bg:214,64,64;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1118; --card:#151e29; --text:#e8eef4; --muted:#93a3b3; --line:#243241;
+    --accent:#3cc3b8; --accent-text:#06201e; --input:#0f1822;
+    --good:#4cd37f; --bad:#ff7b7b; --warn-bg:#3a2f0d; --warn-text:#ffd983;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 24px) env(safe-area-inset-left)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 8px;max-width:720px;margin:0 auto}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:650}
+main{max-width:720px;margin:0 auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--good);border-color:var(--good)}
+.chip.warn{color:var(--warn-text);background:var(--warn-bg);border-color:transparent}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--input);color:var(--text);font:inherit;font-weight:600;cursor:pointer;width:100%;margin:8px 0}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.btn[disabled]{opacity:.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:13px;color:var(--muted)}
+textarea{font:inherit;font-size:16px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--text)}
+input,select{font:inherit;font-size:16px;min-height:46px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+small.note{color:var(--muted);font-size:12.5px}
+progress{width:100%;height:8px;margin:6px 0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.thumbs img{height:84px;border-radius:8px;border:1px solid var(--line)}
+.warnbox{background:var(--warn-bg);color:var(--warn-text);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.warnbox ul{margin:0;padding-left:18px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:var(--input);color:var(--text);font:inherit;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-text);font-weight:650}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{border:1px solid var(--line);border-radius:14px;padding:12px}
+.res .lab{font-size:13px;color:var(--muted)}
+.res .big{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
+.res .sub{font-size:13.5px;color:var(--muted)}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:12.5px}
+.scroll{overflow-x:auto}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}
+pre{white-space:pre-wrap;font-size:12px;background:var(--input);border-radius:8px;padding:8px;max-height:220px;overflow:auto}
+.foot{color:var(--muted);font-size:12.5px;margin:12px 4px}
+</style>
+</head>
+<body>
+<!-- Top bar: app title and the offline status label. -->
+<header>
+  <h1>Option P&amp;L</h1>
+  <span id="status" class="chip">Starting</span>
+</header>
+<main>
+
+<!-- Step 1: choose and read the two screenshots (the text is read on this device). -->
+<section class="card">
+  <h2>1 Screenshots</h2>
+  <p class="hint">Choose the two option screenshots: the price page, and the details page with Bid, Ask and the Greeks. Reading happens on this phone and nothing is uploaded.</p>
+  <input id="files" type="file" accept="image/*" multiple hidden>
+  <button class="btn" id="pick" type="button">Choose screenshots</button>
+  <div id="thumbs" class="thumbs"></div>
+  <button class="btn primary" id="read" type="button" disabled>Read screenshots</button>
+  <button class="btn" id="clear" type="button" hidden>Clear screenshots</button>
+  <progress id="prog" max="1" value="0" hidden></progress>
+  <p id="readmsg" class="hint" aria-live="polite"></p>
+  <div id="warn"></div>
+  <details><summary>Show the text that was read</summary><pre id="raw"></pre></details>
+</section>
+
+<!-- Step 2: the values read from the screenshots, all editable. They can also be typed in by hand. -->
+<section class="card">
+  <h2>2 Option details</h2>
+  <p class="hint">Check these against the screenshots. You can also type everything in by hand.</p>
+  <div class="row2">
+    <div class="field"><label for="type">Type</label>
+      <select id="type"><option value="call">Call</option><option value="put">Put</option></select></div>
+    <div class="field"><label for="ticker">Ticker</label><input id="ticker" autocapitalize="characters" autocomplete="off"></div>
+    <div class="field"><label for="K">Strike</label><input id="K" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="days">Days to expiry</label><input id="days" inputmode="decimal" autocomplete="off"><small class="note" id="expnote"></small></div>
+    <div class="field"><label for="S">Stock price</label><input id="S" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="iv">Implied volatility %</label><input id="iv" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="bid">Bid</label><input id="bid" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="ask">Ask</label><input id="ask" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="mid">Mid (current option price)</label><input id="mid" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="qty">Contracts</label><input id="qty" inputmode="numeric" value="1" autocomplete="off"></div>
+    <div class="field" style="grid-column:1 / -1"><label for="entry">Your entry price per share</label><input id="entry" inputmode="decimal" autocomplete="off"><small class="note" id="entrynote"></small></div>
+  </div>
+</section>
+
+<!-- Step 3: how far the stock moves, over how many days, and how implied volatility behaves. -->
+<section class="card">
+  <h2>3 Scenario</h2>
+  <div class="row2">
+    <div class="field"><label for="x">Stock moves by</label><input id="x" inputmode="decimal" value="1" autocomplete="off"></div>
+    <div class="field"><label>Unit</label>
+      <div class="seg" id="unit"><button type="button" data-u="$" class="on">Dollars</button><button type="button" data-u="%">Percent</button></div></div>
+    <div class="field"><label for="y">Within how many days</label><input id="y" inputmode="decimal" value="1" autocomplete="off"></div>
+    <div class="field"><label for="ivs">One-time IV change (points)</label><input id="ivs" inputmode="decimal" value="0" autocomplete="off"></div>
+  </div>
+
+  <h2 style="margin-top:18px">Volatility model</h2>
+  <div class="row2">
+    <div class="field" style="grid-column:1 / -1"><label for="vmodel">How implied volatility behaves</label>
+      <select id="vmodel">
+        <option value="flat">Flat, IV stays where it is</option>
+        <option value="move">Moves with the stock</option>
+        <option value="smile">Smile with slope and curvature</option>
+      </select></div>
+    <div class="field" style="grid-column:1 / -1"><label for="dr">IV drift per day (points)</label><input id="dr" inputmode="decimal" value="0" autocomplete="off"><small class="note">Applied on top of the model. A negative number lets IV fade day by day.</small></div>
+  </div>
+  <div id="gmove" class="row2" hidden>
+    <div class="field" style="grid-column:1 / -1"><label for="mv">IV points for each +1% move in the stock</label><input id="mv" inputmode="decimal" value="0" autocomplete="off"><small class="note">A negative number means IV rises when the stock falls and eases when it rises, which is common for stocks.</small></div>
+  </div>
+  <div id="gsmile" class="row2" hidden>
+    <div class="field"><label for="sl">Slope</label><input id="sl" inputmode="decimal" value="0" autocomplete="off"><small class="note">IV points added when the strike moves 10% higher compared with the stock.</small></div>
+    <div class="field"><label for="cu">Curvature</label><input id="cu" inputmode="decimal" value="0" autocomplete="off"><small class="note">Extra IV points when the strike is 10% away from the stock.</small></div>
+    <div class="field" style="grid-column:1 / -1"><label for="st">Stickiness %</label><input id="st" inputmode="decimal" value="100" autocomplete="off"><small class="note">0 keeps this option's own IV fixed. 100 lets its IV follow its place on the smile as the stock moves.</small></div>
+    <div class="field" style="grid-column:1 / -1">
+      <details><summary>Fit slope and curvature from other strikes</summary>
+        <p class="hint">Type one line for each other strike at the same expiry, with the strike and its IV percent (for example: 42 118.5). The option above is included automatically. Two strikes give a slope; three or more also give curvature.</p>
+        <textarea id="pts" rows="4" placeholder="42 118.5&#10;45 122"></textarea>
+        <button class="btn" id="fit" type="button">Fit smile</button>
+        <small class="note" id="fitnote"></small>
+      </details></div>
+  </div>
+</section>
+
+<!-- Step 4: results, filled in by app.js. -->
+<section class="card" id="results">
+  <h2>4 Result</h2>
+  <div id="resbody"><p class="hint">Fill in the option details to see the result.</p></div>
+</section>
+
+<p class="foot">This is an estimate from the Black-Scholes model using the implied volatility on your screenshot, held flat unless you pick a volatility model or change it. Real prices also depend on the bid and ask spread, changes in volatility, and early exercise. It is not financial advice.</p>
+</main>
+
+<!-- Scripts: Tesseract.js (text reader), then core.js (parsing and option math), then app.js (screen logic). -->
+<script src="tesseract.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
