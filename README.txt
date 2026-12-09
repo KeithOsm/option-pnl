@@ -83,7 +83,7 @@ Limits to keep in mind:
 - The result is an estimate and not financial advice.
 
 SET UP ON YOUR IPHONE (GitHub Pages, free)
-Step 1: visit https://github.com/KeithOsm/option-pnl
+Step 1: visit https://keithosm.github.io/option-pnl/
 Step 2: Wait until the label at the top right says Ready for offline use.
 Step 3: Tap Share, then Add to Home Screen.
 Step 4: Turn on airplane mode and open the app once to confirm it works.
